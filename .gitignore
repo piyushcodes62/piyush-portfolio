@@ -1,0 +1,10 @@
+node_modules
+dist
+.vite
+.vercel
+public/resume/status.json
+*.local
+.DS_Store
+npm-debug.log*
+
+.vercel
