@@ -68,6 +68,8 @@ npm run build
 
 Add the resume PDF before building so it is copied into `dist/resume/`.
 
+This repository is connected to Vercel: every push to `main` triggers a production deployment automatically at https://piyush-barnawal.vercel.app.
+
 ## Accessibility and UX notes
 
 - Semantic HTML, skip link, labelled controls and visible focus states
