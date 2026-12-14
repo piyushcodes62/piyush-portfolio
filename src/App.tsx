@@ -16,10 +16,7 @@ export default function App() {
   const {
     available: resumeAvailable,
     checking: resumeChecking,
-    source: resumeSource,
     url: resumeUrlFromHook,
-    refresh: refreshResume,
-    clearLocal: clearLocalResume,
   } = useResume()
   const resumeUrl = resumeUrlFromHook ?? RESUME_URL
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -52,14 +49,7 @@ export default function App() {
         <About />
         <Projects />
         <Skills />
-        <ResumeSection
-          available={resumeAvailable}
-          checking={resumeChecking}
-          source={resumeSource}
-          url={resumeUrlFromHook}
-          refresh={refreshResume}
-          clearLocal={clearLocalResume}
-        />
+        <ResumeSection available={resumeAvailable} checking={resumeChecking} url={resumeUrlFromHook} />
         <Connect resumeAvailable={resumeAvailable} resumeUrl={resumeUrl} />
       </main>
 

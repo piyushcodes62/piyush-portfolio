@@ -34,16 +34,11 @@ On Windows PowerShell, if `npm.ps1` execution is restricted, use `npm.cmd instal
 | `npm run typecheck` | Run TypeScript checks only |
 | `npm run resume:import -- <path-to-pdf>` | Copy a resume PDF into `public/resume/` |
 
-## Adding your resume
+## Resume
 
-The site does not generate or fabricate a resume. The Resume section always shows an **Add / Change Resume** drop zone:
+The genuine resume is committed at `public/resume/Piyush_Barnawal_Resume.pdf` and is read-only for visitors — the Resume section shows only **Download Resume** and **Open PDF**. No resume content is generated or fabricated by the site.
 
-- While running `npm run dev`, uploading a PDF writes it to `public/resume/Piyush_Barnawal_Resume.pdf`, so every visitor sees it after the next build.
-- On a deployed static site, uploading a PDF saves it in that browser (IndexedDB) and the download buttons update immediately. A **Remove saved resume** button clears it.
-
-You can also put the file at `public/resume/Piyush_Barnawal_Resume.pdf` directly, or run `npm run resume:import -- C:\path\to\resume.pdf`.
-
-The site checks for a resume at runtime, so no code changes are needed. Redeploy after adding a public resume file so it is included in `dist/resume/`.
+To replace it in a future update, put the new PDF at `public/resume/Piyush_Barnawal_Resume.pdf` (or run `npm run resume:import -- C:\path\to\resume.pdf`), commit and push. The build generates `public/resume/status.json` from the presence of that file, so all buttons update automatically after deployment.
 
 ## Screenshot authenticity
 
