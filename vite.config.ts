@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import crypto from 'node:crypto'
 import fsSync from 'node:fs'
 import path from 'node:path'
 
@@ -8,9 +9,13 @@ const RESUME_STATUS_PATH = path.resolve(process.cwd(), 'public', 'resume', 'stat
 
 function writeResumeStatus() {
   fsSync.mkdirSync(path.dirname(RESUME_STATUS_PATH), { recursive: true })
+  const available = fsSync.existsSync(RESUME_PATH)
+  const version = available
+    ? crypto.createHash('sha256').update(fsSync.readFileSync(RESUME_PATH)).digest('hex').slice(0, 10)
+    : ''
   fsSync.writeFileSync(
     RESUME_STATUS_PATH,
-    JSON.stringify({ available: fsSync.existsSync(RESUME_PATH), name: 'Piyush_Barnawal_Resume.pdf' }),
+    JSON.stringify({ available, name: 'Piyush_Barnawal_Resume.pdf', version }),
   )
 }
 

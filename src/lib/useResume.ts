@@ -22,9 +22,10 @@ export function useResume(): ResumeState {
     setState((current) => ({ ...current, checking: true }))
     try {
       const response = await fetch(`/resume/status.json?check=${Date.now()}`, { cache: 'no-store' })
-      const manifest = (await response.json()) as { available?: boolean }
+      const manifest = (await response.json()) as { available?: boolean; version?: string }
       const available = response.ok && manifest.available === true
-      setState({ available, checking: false, url: available ? RESUME_URL : null })
+      const version = manifest.version ?? '1'
+      setState({ available, checking: false, url: available ? `${RESUME_URL}?v=${version}` : null })
     } catch {
       setState({ available: false, checking: false, url: null })
     }
